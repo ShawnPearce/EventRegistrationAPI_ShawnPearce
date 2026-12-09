@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using EventRegistrationAPI_ShawnPearce.Data;
+using EventRegistrationAPI_ShawnPearce.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -10,6 +11,9 @@ builder.Services.AddControllers();
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlite(
         builder.Configuration.GetConnectionString("DefaultConnection")));
+
+// Register application services.
+builder.Services.AddScoped<IEventService, EventService>();
 
 // Register Swagger for API documentation and testing.
 builder.Services.AddEndpointsApiExplorer();
