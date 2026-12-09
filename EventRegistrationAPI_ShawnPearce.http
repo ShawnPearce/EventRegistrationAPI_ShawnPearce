@@ -1,0 +1,6 @@
+@EventRegistrationAPI_ShawnPearce_HostAddress = http://localhost:5240
+
+GET {{EventRegistrationAPI_ShawnPearce_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
