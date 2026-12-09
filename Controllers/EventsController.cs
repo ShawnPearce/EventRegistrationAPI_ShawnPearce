@@ -16,8 +16,9 @@ public class EventsController : ControllerBase
         _eventService = eventService;
     }
 
-    // GET: api/events
+    // Returns all events sorted by date.
     [HttpGet]
+    [ProducesResponseType(typeof(IEnumerable<EventDto>), 200)]
     public async Task<ActionResult<IEnumerable<EventDto>>> GetAll()
     {
         var events = await _eventService.GetAllAsync();
@@ -25,8 +26,10 @@ public class EventsController : ControllerBase
         return Ok(events);
     }
 
-    // GET: api/events/1
+    // Returns an event or 404 if it does not exist.
     [HttpGet("{id}")]
+    [ProducesResponseType(typeof(EventDto), 200)]
+    [ProducesResponseType(404)]
     public async Task<ActionResult<EventDto>> GetById(int id)
     {
         var campusEvent = await _eventService.GetByIdAsync(id);
@@ -39,8 +42,10 @@ public class EventsController : ControllerBase
         return Ok(campusEvent);
     }
 
-    // POST: api/events
+    // Creates a validated event and returns its location.
     [HttpPost]
+    [ProducesResponseType(typeof(EventDto), 201)]
+    [ProducesResponseType(400)]
     public async Task<ActionResult<EventDto>> Create(
         CreateEventDto dto)
     {

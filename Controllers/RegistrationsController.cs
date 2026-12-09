@@ -17,8 +17,10 @@ public class RegistrationsController : ControllerBase
         _registrationService = registrationService;
     }
 
-    // GET: api/events/1/registrations
+    // Returns all registrations for an existing event.
     [HttpGet("events/{id}/registrations")]
+    [ProducesResponseType(typeof(IEnumerable<RegistrationDto>), 200)]
+    [ProducesResponseType(404)]
     public async Task<ActionResult<IEnumerable<RegistrationDto>>> GetByEventId(
         int id)
     {
@@ -33,8 +35,12 @@ public class RegistrationsController : ControllerBase
         return Ok(registrations);
     }
 
-    // POST: api/events/1/registrations
+    // Creates a registration and handles business rule violations.
     [HttpPost("events/{id}/registrations")]
+    [ProducesResponseType(typeof(RegistrationDto), 201)]
+    [ProducesResponseType(400)]
+    [ProducesResponseType(404)]
+    [ProducesResponseType(typeof(string), 409)]
     public async Task<ActionResult<RegistrationDto>> Create(
         int id, CreateRegistrationDto dto)
     {
@@ -60,8 +66,10 @@ public class RegistrationsController : ControllerBase
         }
     }
 
-    // DELETE: api/registrations/1
+    // Cancels a registration and frees an event spot.
     [HttpDelete("registrations/{id}")]
+    [ProducesResponseType(204)]
+    [ProducesResponseType(404)]
     public async Task<IActionResult> Delete(int id)
     {
         var deleted = await _registrationService.DeleteAsync(id);
