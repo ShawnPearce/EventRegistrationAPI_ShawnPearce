@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using EventRegistrationAPI_ShawnPearce.Data;
 using EventRegistrationAPI_ShawnPearce.DTOs;
+using EventRegistrationAPI_ShawnPearce.Models;
 
 namespace EventRegistrationAPI_ShawnPearce.Services;
 
@@ -50,5 +51,32 @@ public class EventService : IEventService
                 SpotsLeft = e.Capacity - e.Registrations.Count()
             })
             .FirstOrDefaultAsync();
+    }
+
+    // Creates an event and returns its DTO.
+    public async Task<EventDto> CreateAsync(CreateEventDto dto)
+    {
+        var campusEvent = new Event
+        {
+            Title = dto.Title,
+            Location = dto.Location,
+            EventDate = dto.EventDate,
+            Capacity = dto.Capacity
+        };
+
+        _context.Events.Add(campusEvent);
+        await _context.SaveChangesAsync();
+
+        // A new event has no registrations.
+        return new EventDto
+        {
+            EventId = campusEvent.EventId,
+            Title = campusEvent.Title,
+            Location = campusEvent.Location,
+            EventDate = campusEvent.EventDate,
+            Capacity = campusEvent.Capacity,
+            RegisteredCount = 0,
+            SpotsLeft = campusEvent.Capacity
+        };
     }
 }

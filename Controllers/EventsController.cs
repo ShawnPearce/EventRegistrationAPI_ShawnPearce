@@ -38,4 +38,17 @@ public class EventsController : ControllerBase
 
         return Ok(campusEvent);
     }
+
+    // POST: api/events
+    [HttpPost]
+    public async Task<ActionResult<EventDto>> Create(
+        CreateEventDto dto)
+    {
+        var campusEvent = await _eventService.CreateAsync(dto);
+
+        return CreatedAtAction(
+            nameof(GetById),
+            new { id = campusEvent.EventId },
+            campusEvent);
+    }
 }
